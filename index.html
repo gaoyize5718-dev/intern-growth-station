@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>实习能量站 | 业务部实习生成长导航</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M25.4 4 8.8 27.6h13.1l-2.7 16.2 20-25.6H26.8L25.4 4Z" />
+            </svg>
+          </div>
+          <div>
+            <strong>实习能量站</strong>
+            <span>成长导航智能看板</span>
+          </div>
+        </div>
+
+        <nav class="role-tabs" aria-label="角色视图">
+          <button class="role-tab active" data-role="hr">
+            <span data-icon="users"></span>
+            HRBP 视图
+          </button>
+          <button class="role-tab" data-role="mentor">
+            <span data-icon="clipboard"></span>
+            导师视图
+          </button>
+          <button class="role-tab" data-role="intern">
+            <span data-icon="route"></span>
+            实习生视图
+          </button>
+          <button class="role-tab" data-role="recruiter">
+            <span data-icon="target"></span>
+            招聘视图
+          </button>
+        </nav>
+
+        <div class="sidebar-section">
+          <p class="eyebrow">本期批次</p>
+          <div class="cohort-tag">2026 夏季校招实习</div>
+          <div class="mini-grid">
+            <div>
+              <b>20</b>
+              <span>实习生</span>
+            </div>
+            <div>
+              <b>8</b>
+              <span>导师</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sync-card">
+          <span class="pulse"></span>
+          <div>
+            <b>AI 周报已更新</b>
+            <span>基于任务、导师反馈、学习打卡与适岗评分</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">业务部 · 新人成长导航</p>
+            <h1>用统一节奏带教 20 名实习生</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="ghost-button" id="syncButton">
+              <span data-icon="refresh"></span>
+              同步周报
+            </button>
+            <button class="ghost-button" id="exportButton">
+              <span data-icon="download"></span>
+              导出周报
+            </button>
+            <button class="primary-button" id="actionPackButton">
+              <span data-icon="spark"></span>
+              生成本周行动包
+            </button>
+          </div>
+        </header>
+
+        <section class="insight-strip" aria-label="核心指标">
+          <article class="metric">
+            <span class="metric-icon teal" data-icon="users"></span>
+            <div>
+              <p>在岗实习生</p>
+              <strong id="metricTotal">20</strong>
+              <small>5 条岗位线</small>
+            </div>
+          </article>
+          <article class="metric">
+            <span class="metric-icon blue" data-icon="route"></span>
+            <div>
+              <p>平均成长进度</p>
+              <strong id="metricProgress">0%</strong>
+              <small>较上周 +7%</small>
+            </div>
+          </article>
+          <article class="metric">
+            <span class="metric-icon amber" data-icon="alert"></span>
+            <div>
+              <p>需关注人员</p>
+              <strong id="metricRisk">0</strong>
+              <small>高风险优先 1:1</small>
+            </div>
+          </article>
+          <article class="metric">
+            <span class="metric-icon green" data-icon="target"></span>
+            <div>
+              <p>适岗均分</p>
+              <strong id="metricFit">0</strong>
+              <small>招聘复盘口径</small>
+            </div>
+          </article>
+        </section>
+
+        <section class="role-briefing">
+          <div class="briefing-copy">
+            <p class="eyebrow" id="roleEyebrow">HRBP 视图</p>
+            <h2 id="roleTitle">批次健康度与跨角色协同</h2>
+            <p id="roleDescription"></p>
+          </div>
+          <div class="ai-panel">
+            <div class="panel-heading">
+              <span data-icon="spark"></span>
+              <h3>AI 本周摘要</h3>
+            </div>
+            <ul id="aiSummary" class="ai-list"></ul>
+          </div>
+        </section>
+
+        <section class="main-grid">
+          <div class="left-column">
+            <section class="panel growth-map" aria-label="成长路径">
+              <div class="panel-heading">
+                <span data-icon="route"></span>
+                <h2>30-60-90 成长路径</h2>
+              </div>
+              <div class="stage-track" id="stageTrack"></div>
+            </section>
+
+            <section class="panel roster-panel" aria-label="实习生列表">
+              <div class="panel-heading roster-heading">
+                <div>
+                  <span data-icon="table"></span>
+                  <h2>实习生雷达列表</h2>
+                </div>
+                <div class="filter-row">
+                  <label class="search-field">
+                    <span data-icon="search"></span>
+                    <input id="searchInput" type="search" placeholder="搜索姓名、岗位、导师" />
+                  </label>
+                  <select id="deptFilter" aria-label="部门筛选">
+                    <option value="all">全部部门</option>
+                    <option value="研发">研发</option>
+                    <option value="产品">产品</option>
+                    <option value="销售">销售</option>
+                    <option value="运营">运营</option>
+                    <option value="数据">数据</option>
+                  </select>
+                  <select id="riskFilter" aria-label="风险筛选">
+                    <option value="all">全部风险</option>
+                    <option value="high">高风险</option>
+                    <option value="medium">中风险</option>
+                    <option value="low">低风险</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>实习生</th>
+                      <th>岗位线</th>
+                      <th>导师</th>
+                      <th>进度</th>
+                      <th>适岗</th>
+                      <th>AI 状态</th>
+                    </tr>
+                  </thead>
+                  <tbody id="internTable"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <aside class="right-column">
+            <section class="panel profile-panel" aria-label="个人成长档案">
+              <div class="panel-heading">
+                <span data-icon="profile"></span>
+                <h2>成长档案</h2>
+              </div>
+              <div id="profileContent"></div>
+            </section>
+
+            <section class="panel action-panel" aria-label="AI 行动包">
+              <div class="panel-heading">
+                <span data-icon="clipboard"></span>
+                <h2>本周行动包</h2>
+              </div>
+              <div id="actionPack" class="action-pack"></div>
+            </section>
+          </aside>
+        </section>
+
+        <section class="bottom-grid">
+          <section class="panel collaboration-panel">
+            <div class="panel-heading">
+              <span data-icon="message"></span>
+              <h2>协同队列</h2>
+            </div>
+            <div id="collabQueue" class="queue-list"></div>
+          </section>
+
+          <section class="panel copilot-panel">
+            <div class="panel-heading">
+              <span data-icon="spark"></span>
+              <h2>AI 成长助手</h2>
+            </div>
+            <div class="quick-prompts">
+              <button data-prompt="生成导师本周 1:1 议程">导师 1:1 议程</button>
+              <button data-prompt="告诉实习生下一步该学什么">下一步学习</button>
+              <button data-prompt="给招聘同学输出适岗复盘">招聘适岗复盘</button>
+            </div>
+            <label class="chat-box">
+              <textarea id="copilotInput" rows="3" placeholder="输入你想问的问题，例如：谁需要 HR 介入？"></textarea>
+            </label>
+            <button class="primary-button wide" id="askButton">
+              <span data-icon="send"></span>
+              生成回复
+            </button>
+            <div id="copilotAnswer" class="copilot-answer"></div>
+          </section>
+        </section>
+
+        <section class="operation-grid">
+          <section class="panel feedback-panel">
+            <div class="panel-heading">
+              <span data-icon="clipboard"></span>
+              <h2>导师反馈台</h2>
+            </div>
+            <div class="form-grid">
+              <label>
+                <span>本次评分</span>
+                <select id="feedbackScore">
+                  <option value="5">5 - 超预期</option>
+                  <option value="4" selected>4 - 达标</option>
+                  <option value="3">3 - 需跟进</option>
+                  <option value="2">2 - 风险</option>
+                </select>
+              </label>
+              <label>
+                <span>反馈类型</span>
+                <select id="feedbackType">
+                  <option value="任务交付">任务交付</option>
+                  <option value="沟通协同">沟通协同</option>
+                  <option value="岗位技能">岗位技能</option>
+                  <option value="主动复盘">主动复盘</option>
+                </select>
+              </label>
+            </div>
+            <label class="stacked-field">
+              <span>结构化反馈</span>
+              <textarea id="feedbackText" rows="3" placeholder="例如：能独立完成接口联调，但需要提前暴露依赖风险。"></textarea>
+            </label>
+            <button class="primary-button wide" id="saveFeedbackButton">
+              <span data-icon="check"></span>
+              保存导师反馈
+            </button>
+            <div id="feedbackTimeline" class="timeline-list"></div>
+          </section>
+
+          <section class="panel log-panel">
+            <div class="panel-heading">
+              <span data-icon="profile"></span>
+              <h2>实习生日报</h2>
+            </div>
+            <label class="range-field">
+              <span>今日能量值 <b id="energyValue">80</b></span>
+              <input id="energySlider" type="range" min="40" max="100" value="80" />
+            </label>
+            <label class="stacked-field">
+              <span>今日卡点</span>
+              <textarea id="dailyBlocker" rows="3" placeholder="记录今天卡住的任务、依赖或需要导师确认的问题。"></textarea>
+            </label>
+            <button class="primary-button wide" id="saveLogButton">
+              <span data-icon="check"></span>
+              提交日报
+            </button>
+            <div id="logTimeline" class="timeline-list"></div>
+          </section>
+
+          <section class="panel talent-panel">
+            <div class="panel-heading">
+              <span data-icon="target"></span>
+              <h2>招聘留用池</h2>
+            </div>
+            <div id="talentPool" class="talent-list"></div>
+          </section>
+
+          <section class="panel risk-panel">
+            <div class="panel-heading">
+              <span data-icon="alert"></span>
+              <h2>风险干预看板</h2>
+            </div>
+            <div id="riskBoard" class="risk-list"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
